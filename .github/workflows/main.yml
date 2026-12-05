@@ -1,0 +1,17 @@
+name: render
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: npm i
+      - run: npx remotion render index.tsx DeepSeek30 out/video.mp4 --gl=swangle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
